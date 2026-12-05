@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#101a36" />
+<title>Mostafa's Birthday Surprise</title>
+<style>
+  :root { --red:#ef3038; --blue:#173d78; --ink:#091226; --cream:#fff7ed; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:white; font-family:Arial,Helvetica,sans-serif; background:radial-gradient(circle at 50% 20%,#284b83 0,#14284d 36%,#080f20 78%); overflow-x:hidden; }
+  body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.16; background-image:radial-gradient(#fff 1px,transparent 1px); background-size:22px 22px; }
+  .city { position:fixed; bottom:0; left:0; width:100%; height:24vh; opacity:.48; pointer-events:none; background:linear-gradient(transparent,#050a15 25%), repeating-linear-gradient(90deg,transparent 0 35px,#07101f 36px 66px,transparent 67px 88px); clip-path:polygon(0 35%,5% 35%,5% 12%,12% 12%,12% 43%,18% 43%,18% 0,25% 0,25% 34%,32% 34%,32% 18%,40% 18%,40% 48%,48% 48%,48% 8%,56% 8%,56% 40%,63% 40%,63% 15%,70% 15%,70% 46%,78% 46%,78% 4%,86% 4%,86% 36%,93% 36%,93% 20%,100% 20%,100% 100%,0 100%); }
+  .wrap { position:relative; z-index:1; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:34px 18px 80px; }
+  .card { width:min(100%,560px); text-align:center; padding:34px 25px 30px; border:1px solid #ffffff2b; border-radius:28px; background:linear-gradient(145deg,#15294beF,#0b1429f2); box-shadow:0 24px 80px #0008; position:relative; overflow:hidden; }
+  .card:before { content:""; position:absolute; width:240px;height:240px;border:1px solid #ffffff18;border-radius:50%;left:-120px;top:-130px; box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05; }
+  .tag { display:inline-block; color:#ffd6d6; border:1px solid #ef303877; background:#ef30381c; border-radius:99px; padding:8px 13px; letter-spacing:2px; font-size:11px; font-weight:800; }
+  h1 { margin:20px 0 8px; font-size:clamp(35px,9vw,58px); line-height:.98; letter-spacing:-2px; text-transform:uppercase; text-shadow:3px 3px 0 #ef3038,6px 6px 0 #071329; }
+  h1 span { color:#ff5158; }
+  .subtitle { color:#c9d7ef; line-height:1.6; margin:13px auto 24px; max-width:370px; }
+  .hero { height:185px; display:flex; align-items:center; justify-content:center; position:relative; margin:4px 0 18px; }
+  .orb { position:absolute; width:155px;height:155px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f95a60,#b5162d 65%,#67142c);box-shadow:0 0 55px #ef303866; }
+  .spider { position:relative; width:116px;height:140px; z-index:1; filter:drop-shadow(0 9px 8px #0008); animation:float 3s ease-in-out infinite; }
+  .spider .head { position:absolute; top:5px; left:27px; width:62px;height:76px;background:linear-gradient(135deg,#ff6266,#bd142b);border:3px solid #101a36;border-radius:48% 48% 44% 44%; transform:rotate(-5deg); }
+  .eye { position:absolute; top:27px;width:19px;height:30px;background:#fff;border:3px solid #101a36;clip-path:polygon(0 10%,100% 0,78% 100%,10% 85%); }
+  .eye.left {left:7px;transform:rotate(12deg)} .eye.right {right:7px;transform:scaleX(-1) rotate(12deg)}
+  .bodyshape { position:absolute; top:75px;left:36px;width:48px;height:60px;background:linear-gradient(135deg,#e52a39 0 48%,#174c94 49%);border:3px solid #101a36;border-radius:15px 15px 10px 10px; }
+  .web { position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent 0 14px,#ffffff25 15px 16px,transparent 17px 29px),repeating-linear-gradient(-45deg,transparent 0 14px,#ffffff25 15px 16px,transparent 17px 29px); opacity:.45; border-radius:48%; }
+  button { border:0; color:white; background:linear-gradient(135deg,#ff4851,#d51d32); padding:16px 25px; border-radius:999px; font-size:14px; font-weight:900; letter-spacing:1.4px; cursor:pointer; box-shadow:0 8px 0 #861426,0 14px 25px #0005; transition:transform .18s,filter .18s; }
+  button:hover { transform:translateY(-3px) scale(1.03); filter:brightness(1.1); }
+  button:active { transform:translateY(4px); box-shadow:0 3px 0 #861426; }
+  .hint { color:#91a8cb; font-size:12px; margin-top:18px; }
+  .message { display:none; margin:25px auto 0; padding:23px 18px; max-width:430px; border-radius:18px; border:1px solid #ffffff2b; background:#ffffff0b; animation:pop .65s cubic-bezier(.2,.9,.3,1.2) both; }
+  .message.show { display:block; }
+  .message h2 { margin:0 0 12px; color:#ff6269; font-size:clamp(25px,7vw,34px); }
+  .message p { margin:0; color:#edf3ff; font-size:16px; line-height:1.75; }
+  .sign { margin-top:16px!important; color:#a9c5ee!important; font-size:13px!important; font-weight:bold; }
+  .footer { margin-top:24px; color:#7188ad; font-size:10px; letter-spacing:2px; }
+  .extras { display:none; margin:20px auto 0; max-width:430px; }
+  .extras.show { display:block; animation:pop .5s ease both; }
+  .extra-title { color:#dce9ff; font-size:12px; letter-spacing:1.5px; font-weight:800; margin-bottom:12px; }
+  .stars { display:flex; justify-content:center; gap:14px; margin:8px 0 12px; }
+  .star { background:#ffffff12; border:1px solid #ffffff2b; color:#ffd166; width:48px; height:48px; padding:0; border-radius:14px; font-size:24px; box-shadow:none; }
+  .star:hover { transform:translateY(-4px) rotate(8deg); }
+  .star.caught { background:#ffd16624; border-color:#ffd166; transform:scale(1.08); }
+  .mission { min-height:20px; color:#a9c5ee; font-size:12px; line-height:1.5; }
+  .again { margin-top:10px; padding:12px 18px; font-size:11px; background:linear-gradient(135deg,#2465ae,#173d78); box-shadow:0 6px 0 #0b2447,0 12px 20px #0005; }
+  .thread { position:fixed; top:-20px; left:12%; width:2px;height:0;background:#dce9ff; opacity:.75; transition:height .8s ease; z-index:3; }
+  .thread.drop {height:125px}
+  .thread:after {content:"";position:absolute;bottom:-14px;left:-7px;width:16px;height:16px;border-radius:50%;background:#ef3038;border:2px solid white;box-shadow:0 0 15px #fff8}
+  .confetti { position:fixed; top:-15px; width:8px;height:13px;z-index:5; pointer-events:none; animation:fall linear forwards; }
+  @keyframes float {0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  @keyframes pop {from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes fall {to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.9}}
+  @media(max-width:420px){.card{padding:28px 18px}.hero{height:165px}.hint{line-height:1.5}}
+</style>
+</head>
+<body>
+<div class="thread" id="thread"></div><div class="city"></div>
+<main class="wrap"><section class="card">
+  <div class="tag">YOUR FRIENDLY NEIGHBORHOOD SURPRISE</div>
+  <h1>Hey, <span>Mostafa!</span></h1>
+  <p class="subtitle">Looks like your friendly neighborhood has a birthday message for you...</p>
+  <div class="hero" aria-label="A playful comic-style spider hero">
+    <div class="orb"><div class="web"></div></div>
+    <div class="spider"><div class="head"><i class="eye left"></i><i class="eye right"></i></div><div class="bodyshape"></div></div>
+  </div>
+  <button id="reveal">SHOOT THE WEB &nbsp; 🕸️</button>
+  <div class="hint" id="hint">Tap the button to reveal your birthday surprise</div>
+  <div class="message" id="message" aria-live="polite">
+    <h2>HAPPY BIRTHDAY! 🎂</h2>
+    <p>Happy Birthday, Mostafa! 🕷️<br><br>Hope your day is full of good vibes, great laughs, and plenty of awesome moments. Wishing you a fantastic year ahead, lots of success, and all the good things you deserve. Have an amazing one — and remember, your friendly neighborhood is cheering you on!</p>
+    <p class="sign">— Your friend &amp; friendly neighborhood 🎉</p>
+  </div>
+  <div class="extras" id="extras">
+    <div class="extra-title">BONUS BIRTHDAY MISSION</div>
+    <p class="hint">Catch all 3 stars to unlock your bonus message.</p>
+    <div class="stars" aria-label="Catch the three stars">
+      <button class="star" type="button" aria-label="Catch star 1">★</button>
+      <button class="star" type="button" aria-label="Catch star 2">★</button>
+      <button class="star" type="button" aria-label="Catch star 3">★</button>
+    </div>
+    <div class="mission" id="mission" aria-live="polite">0 / 3 stars caught</div>
+    <button class="again" id="again" type="button">SEND ANOTHER WEB 🕸️</button>
+  </div>
+  <div class="footer">WITH GREAT BIRTHDAYS COME GREAT CAKE</div>
+</section></main>
+<script>
+const btn=document.getElementById('reveal'), msg=document.getElementById('message'), hint=document.getElementById('hint'), thread=document.getElementById('thread');
+const extras=document.getElementById('extras'), mission=document.getElementById('mission');
+function confetti(){
+  const colors=['#ff4851','#ffffff','#58a1ff','#ffd166','#f7a8b8'];
+  for(let i=0;i<85;i++){
+    const bit=document.createElement('i'); bit.className='confetti';
+    bit.style.left=Math.random()*100+'vw'; bit.style.background=colors[Math.floor(Math.random()*colors.length)];
+    bit.style.setProperty('--drift',(Math.random()*220-110)+'px'); bit.style.animationDuration=(2.8+Math.random()*3)+'s'; bit.style.animationDelay=(Math.random()*.7)+'s';
+    document.body.appendChild(bit); setTimeout(()=>bit.remove(),6500);
+  }
+}
+function celebrate(){
+  msg.classList.add('show'); extras.classList.add('show');
+  hint.textContent='Surprise unlocked. Have the best birthday, Mostafa!';
+  btn.textContent='BIRTHDAY SURPRISE UNLOCKED! 🎉'; btn.disabled=true; btn.style.opacity='.85';
+  thread.classList.add('drop'); confetti();
+}
+btn.addEventListener('click',celebrate);
+document.getElementById('again').addEventListener('click',confetti);
+let caught=0;
+document.querySelectorAll('.star').forEach(star=>{
+  star.addEventListener('click',()=>{
+    if(star.classList.contains('caught')) return;
+    star.classList.add('caught'); star.textContent='✦'; caught++;
+    mission.textContent=caught+' / 3 stars caught';
+    if(caught===3){
+      mission.textContent='MISSION COMPLETE! 🏆 You are officially the birthday-friendly-neighborhood legend. Have a brilliant year, Mostafa!';
+      confetti();
+    }
+  });
+});
+</script>
+</body></html>
